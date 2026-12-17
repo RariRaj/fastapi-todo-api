@@ -1,24 +1,27 @@
 # To-Do List API
 
-A RESTful task management API built using FastAPI, SQLAlchemy, Pydantic and SQLite.
+A modular REST API for managing daily tasks, built using
+FastAPI, SQLAlchemy, Pydantic and SQLite.
 
-## Project Objective
+This project demonstrates backend development fundamentals,
+database integration, dependency injection, CRUD operations,
+pagination and automated API testing.
 
-Build a backend application that allows users to create, retrieve, update and delete tasks using REST API endpoints.
+## Features
 
-## Planned Features
-
-- Task CRUD operations
+- Create, retrieve, update and delete tasks
 - SQLite database integration
 - Pydantic request and response validation
+- Partial updates using PATCH
 - Pagination
-- Layered application architecture
-- Automated testing with Pytest
-- Swagger UI documentation
+- HTTP error handling
+- Modular service and router architecture
+- Automatic Swagger API documentation
+- Isolated automated API tests
 
 ## Technology Stack
 
-- Python 3.11
+- Python
 - FastAPI
 - Uvicorn
 - SQLAlchemy
@@ -27,13 +30,151 @@ Build a backend application that allows users to create, retrieve, update and de
 - Pytest
 - HTTPX
 
-## Run Locally
+## Application Architecture
 
-1. Create and activate a Python virtual environment.
-2. Install the dependencies using `python -m pip install -r requirements.txt`.
-3. Start the application using `python -m uvicorn app.main:app --reload`.
-4. Open `http://127.0.0.1:8000/docs` to access the API documentation.
+Client
+  -> FastAPI Router
+  -> Service Layer
+  -> SQLAlchemy ORM
+  -> SQLite Database
 
-## Project Status
+## Project Structure
 
-In development — initial project structure and basic health endpoint implemented.
+```text
+todo_api/
+├── app/
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── schemas.py
+│   ├── routers/
+│   │   └── tasks.py
+│   └── services/
+│       └── task_service.py
+├── tests/
+│   ├── conftest.py
+│   └── test_tasks.py
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/fastapi-todo-api.git
+cd fastapi-todo-api
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment on Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Run the Application
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+Application:
+
+http://127.0.0.1:8000
+
+Swagger Documentation:
+
+http://127.0.0.1:8000/docs
+
+ReDoc Documentation:
+
+http://127.0.0.1:8000/redoc
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | / | Home endpoint |
+| GET | /health | Health check |
+| POST | /tasks | Create a task |
+| GET | /tasks | Retrieve tasks |
+| GET | /tasks/{task_id} | Retrieve a task |
+| PATCH | /tasks/{task_id} | Partially update a task |
+| DELETE | /tasks/{task_id} | Delete a task |
+
+## Example Request
+
+POST /tasks
+
+```json
+{
+    "title": "Learn FastAPI",
+    "description": "Complete the To-Do List API",
+    "completed": false
+}
+```
+
+## Pagination
+
+Retrieve tasks using skip and limit parameters:
+
+```http
+GET /tasks?skip=0&limit=10
+```
+
+## Automated Testing
+
+Run the test suite:
+
+```bash
+python -m pytest -v
+```
+
+The test suite covers:
+
+- Task creation
+- Task retrieval
+- Partial updates
+- Task deletion
+- Pagination
+- Validation errors
+- Resource-not-found errors
+
+Tests use isolated temporary SQLite databases.
+
+## Limitations
+
+This is an educational backend project.
+
+The API does not currently implement authentication,
+user-specific task ownership or rate limiting.
+
+SQLite requires persistent storage when deployed to a
+cloud hosting environment.
+
+## Future Improvements
+
+- JWT authentication
+- User-specific task management
+- PostgreSQL integration
+- Alembic database migrations
+- Docker containerization
+- CI/CD with GitHub Actions
+
+## Author
+
+Rari Raj
