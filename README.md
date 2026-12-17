@@ -64,7 +64,7 @@ todo_api/
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/fastapi-todo-api.git
+git clone https://github.com/RariRaj/fastapi-todo-api.git
 cd fastapi-todo-api
 ```
 
