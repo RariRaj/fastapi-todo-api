@@ -156,6 +156,14 @@ The test suite covers:
 
 Tests use isolated temporary SQLite databases.
 
+
+## Technical Concepts and Learning Outcomes
+
+For a detailed overview of the technical concepts
+practiced and implemented during this project,
+refer to [Learning Notes](LEARNING_NOTES.md).
+
+
 ## Limitations
 
 This is an educational backend project.
